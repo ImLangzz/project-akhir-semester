@@ -3,5 +3,5 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('antrian.urls')),
+    path('', include('antrian.urls')), # Mengarahkan ke aplikasi antrian
 ]
