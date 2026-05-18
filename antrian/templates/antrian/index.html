@@ -3,15 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Antrean Barang 505 - Elegant Black</title>
+    <title>Antrean Barang 505 - Elegant Theme</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
-        /* Base Theme - Elegant Black */
+        /* Base Transition */
+        body, .navbar, .card-custom, .form-section, .form-control, .table, .table td, .table th, .table-container, #tableHeader {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+        }
+
+        /* ==========================================================================
+           1. DEFAULT THEME: DARK MODE (Hitam Elegan)
+           ========================================================================== */
         body { background-color: #000000; color: #e1e1e1; font-family: 'Inter', sans-serif; overflow-x: hidden; }
         .navbar { background-color: #000000; border-bottom: 2px solid #dc3545; padding: 15px 25px; }
-        
-        /* Layout & Cards */
         .card-custom { background-color: #000000; border: 1px solid #1f2328; border-radius: 12px; height: 100%; }
         .stat-box { min-height: 140px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
         .form-section { background-color: #000000; border-radius: 12px; border: 1px solid #1f2328; padding: 25px; }
@@ -21,33 +26,57 @@
         .btn-simpan { background-color: #dc3545; border: none; font-weight: bold; padding: 12px; transition: 0.3s; }
         .btn-simpan:hover { background-color: #b02a37; transform: translateY(-2px); }
 
-        /* Table Design */
         .table-container { background-color: #000000 !important; border: 1px solid #1f2328; border-radius: 12px; overflow: hidden; }
         .table { --bs-table-bg: #000000 !important; background-color: #000000 !important; color: #ffffff !important; margin-bottom: 0; }
         .table td, .table th { background-color: #000000 !important; border-color: #161b22 !important; vertical-align: middle; padding: 15px; }
         .table thead th { background-color: #080808 !important; color: #8b949e !important; font-size: 11px; text-transform: uppercase; border-bottom: 1px solid #1f2328 !important; letter-spacing: 1px; }
         
-        /* Badge Status & Countdown */
         .status-urgent { color: #ff4d4d; border: 1px solid #ff4d4d; background: rgba(255, 77, 77, 0.1); font-size: 9px; padding: 3px 8px; border-radius: 4px; }
         .status-later { color: #0d6efd; border: 1px solid #0d6efd; background: rgba(13, 110, 253, 0.1); font-size: 9px; padding: 3px 8px; border-radius: 4px; }
         .days-left { font-size: 10px; color: #f7b500; font-weight: bold; margin-top: 2px; }
         
         .border-waiting { border-left: 4px solid #f7b500; }
         .border-completed { border-left: 4px solid #00d26a; }
-        
         #digital-clock { font-weight: 500; color: #ffffff; letter-spacing: 1px; }
         .row-priority { background: linear-gradient(90deg, rgba(220, 53, 69, 0.1) 0%, rgba(0,0,0,0) 100%) !important; }
+        .btn-theme-toggle { background: transparent; border: 1px solid #30363d; color: #e1e1e1; padding: 6px 12px; border-radius: 20px; font-size: 13px; }
+
+        /* ==========================================================================
+           2. LIGHT MODE THEME (Putih Bersih & Cerah)
+           ========================================================================== */
+        body.light-mode { background-color: #f8f9fa; color: #212529; }
+        body.light-mode .navbar { background-color: #ffffff; border-bottom: 2px solid #dc3545; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        body.light-mode .navbar .text-white { color: #212529 !important; }
+        body.light-mode #digital-clock { color: #212529; }
+        body.light-mode .btn-theme-toggle { border-color: #dee2e6; color: #212529; }
+        
+        body.light-mode .form-section, body.light-mode .card-custom { background-color: #ffffff; border-color: #dee2e6; }
+        body.light-mode .form-section h5 { color: #212529 !important; }
+        body.light-mode .form-control { background-color: #f8f9fa; border-color: #ced4da; color: #212529; }
+        body.light-mode .form-control::placeholder { color: #adb5bd; }
+        body.light-mode .form-control:focus { background-color: #ffffff; color: #212529; }
+        
+        body.light-mode .table-container { background-color: #ffffff !important; border-color: #dee2e6; }
+        body.light-mode .table { --bs-table-bg: #ffffff !important; background-color: #ffffff !important; color: #212529 !important; }
+        body.light-mode .table td, body.light-mode .table th { background-color: #ffffff !important; border-color: #f1f3f5 !important; color: #212529 !important; }
+        body.light-mode .table thead th { background-color: #f8f9fa !important; color: #495057 !important; border-bottom: 1px solid #dee2e6 !important; }
+        body.light-mode .table tr .text-white { color: #212529 !important; }
+        
+        body.light-mode .row-priority { background: linear-gradient(90deg, rgba(220, 53, 69, 0.08) 0%, rgba(255,255,255,0) 100%) !important; }
+        body.light-mode .bg-dark { background-color: #f8f9fa !important; border-color: #dee2e6 !important; }
     </style>
 </head>
 <body>
 
 <nav class="navbar d-flex justify-content-between align-items-center">
     <div class="fw-bold text-danger fs-4">
-        <i class="bi bi-box-seam-fill"></i> ANTRIAN <span class="text-white">BARANG</span> 
-        <span class="badge bg-dark border border-secondary text-secondary" style="font-size: 12px;">EXPRESS</span>
+        <i class="bi bi-box-seam-fill"></i> ANTREAN <span class="text-white">BARANG</span> 
+        <span class="badge bg-dark border border-secondary text-secondary" style="font-size: 12px;">505</span>
     </div>
-    <div class="text-secondary small">
-        <span class="badge rounded-pill border border-success text-success me-3" style="font-size: 10px; background: transparent;">● SYSTEM</span>
+    <div class="text-secondary small d-flex align-items-center gap-3">
+        <button class="btn-theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">
+            <i class="bi bi-sun-fill" id="themeIcon"></i> <span id="themeText">Terang</span>
+        </button>
         <span id="digital-clock">
             <i class="bi bi-calendar3 me-1"></i> <span id="clock-date"></span> | <span id="clock-time" class="text-danger"></span>
         </span>
@@ -58,37 +87,40 @@
     <div class="row g-4">
         
         <div class="col-lg-3">
-            <div class="form-section shadow">
+            <div class="form-section shadow-sm">
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="fw-bold mb-0 text-white text-uppercase">TEMPAT ANTRIAN</h5>
+                    <h5 class="fw-bold mb-0 text-white text-uppercase">Input Antrean</h5>
                     <i class="bi bi-node-plus text-danger"></i>
                 </div>
                 <form method="POST">
                     {% csrf_token %}
                     <div class="mb-3">
-                        <label class="small text-secondary mb-1">TULISKAN NAMA ANDA</label>
+                        <label class="small text-secondary mb-1">NAMA PELANGGAN</label>
                         <input type="text" name="nama" class="form-control" placeholder="Nama..." required>
                     </div>
                     <div class="mb-3">
-                        <label class="small text-secondary mb-1">JENIS BARANG YANG MAU DIAMBIL</label>
+                        <label class="small text-secondary mb-1">JENIS BARANG</label>
                         <input type="text" name="barang" class="form-control" placeholder="Detail barang..." required>
                     </div>
                     <div class="mb-4">
-                        <label class="small text-secondary mb-1">TANGGAL PENGAMBILAN</label>
+                        <label class="small text-secondary mb-1">TARGET PENGAMBILAN</label>
                         <input type="date" name="tanggal" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-simpan w-100 text-white rounded-3 shadow-sm">
-                        <i class="bi bi-plus-circle me-2"></i>DAFTAR DISINI
+                        <i class="bi bi-plus-circle me-2"></i>DAFTARKAN
                     </button>
                 </form>
             </div>
         </div>
 
         <div class="col-lg-6">
-            <div class="table-container">
-                <div class="p-3 border-bottom border-secondary d-flex justify-content-between align-items-center" style="background-color: #080808;">
-                    <h6 class="mb-0 fw-bold text-white small">LIST PENGAMBILAN</h6>
-                    <input type="text" id="filterInput" class="form-control form-control-sm w-50" placeholder="Filter nama atau barang...">
+            <div class="table-container shadow-sm">
+                <div class="p-3 border-bottom border-secondary d-flex justify-content-between align-items-center" style="background-color: #080808;" id="tableHeader">
+                    <h6 class="mb-0 fw-bold text-white small" id="headerTitle">LIST PENGAMBILAN AKTIF</h6>
+                    <div class="input-group w-50 shadow-sm">
+                        <span class="input-group-text bg-black border-secondary text-secondary py-0" id="searchIconSpan"><i class="bi bi-search"></i></span>
+                        <input type="text" id="filterInput" class="form-control form-control-sm" placeholder="Filter nama atau barang...">
+                    </div>
                 </div>
                 
                 <table class="table table-hover" id="mainTable">
@@ -104,7 +136,7 @@
                         {% for a in antrian_aktif %}
                         <tr class="{% if a.tanggal_ambil|date:'Y-m-d' == now|date:'Y-m-d' %}row-priority{% endif %}">
                             <td class="ps-4">
-                                <div class="fw-bold text-white text-uppercase">{{ a.nama_pelanggan }}</div>
+                                <div class="fw-bold text-white text-uppercase target-nama">{{ a.nama_pelanggan }}</div>
                                 <div class="small text-secondary">{{ a.detail_barang }}</div>
                             </td>
                             <td class="small">{{ a.tanggal_ambil|date:"d/m/Y" }}</td>
@@ -139,19 +171,19 @@
             <div class="row g-3">
                 <div class="col-12">
                     <div class="card-custom stat-box border-waiting p-4">
-                        <small class="text-secondary fw-bold text-uppercase">Total antrian</small>
-                        <h1 class="fw-bold text-white mt-1">{{ aktif_count }}</h1>
+                        <small class="text-secondary fw-bold text-uppercase">Total Menunggu</small>
+                        <h1 class="fw-bold text-white mt-1" id="statMenunggu">{{ aktif_count }}</h1>
                         <i class="bi bi-clock-history position-absolute text-warning opacity-25" style="right: 15px; bottom: 10px; font-size: 3rem;"></i>
                     </div>
                 </div>
                 <div class="col-12">
                     <div class="card-custom stat-box border-completed p-4">
                         <small class="text-secondary fw-bold text-uppercase">Total Selesai</small>
-                        <h1 class="fw-bold text-white mt-1">{{ riwayat_count }}</h1>
+                        <h1 class="fw-bold text-white mt-1" id="statSelesai">{{ riwayat_count }}</h1>
                         <i class="bi bi-box-seam position-absolute text-success opacity-25" style="right: 15px; bottom: 10px; font-size: 3rem;"></i>
                         <hr class="border-secondary my-3">
                         <a href="{% url 'hapus_riwayat' %}" class="btn btn-outline-secondary btn-sm w-100 py-2 fw-bold" style="font-size: 10px; border-style: dashed;">
-                            <i class="bi bi-arrow-clockwise me-1"></i> RESET    
+                            <i class="bi bi-arrow-clockwise me-1"></i> RESET RIWAYAT KE 0
                         </a>
                     </div>
                 </div>
@@ -161,7 +193,7 @@
 </div>
 
 <script>
-    // Live Clock Function
+    // 1. Live Clock Function
     function updateClock() {
         const now = new Date();
         const dateOptions = { day: '2-digit', month: 'short', year: 'numeric' };
@@ -171,7 +203,7 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Live Filter Search Function
+    // 2. Live Filter Search Function
     document.getElementById('filterInput').addEventListener('keyup', function() {
         let value = this.value.toLowerCase();
         let rows = document.querySelectorAll("#mainTable tbody tr");
@@ -179,6 +211,47 @@
             row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
         });
     });
+
+    // 3. Toggle Theme Function (Fix Tulisan Kiri & Stat agar tidak hilang)
+    function toggleTheme() {
+        const body = document.body;
+        const icon = document.getElementById('themeIcon');
+        const text = document.getElementById('themeText');
+        const tableHeader = document.getElementById('tableHeader');
+        const headerTitle = document.getElementById('headerTitle');
+        const searchIconSpan = document.getElementById('searchIconSpan');
+        const statMenunggu = document.getElementById('statMenunggu');
+        const statSelesai = document.getElementById('statSelesai');
+        const targetNamaText = document.querySelectorAll('.target-nama');
+
+        body.classList.toggle('light-mode');
+
+        if (body.classList.contains('light-mode')) {
+            icon.classList.replace('bi-sun-fill', 'bi-moon-fill');
+            text.textContent = 'Gelap';
+            
+            // Atur Mode Terang (Light)
+            tableHeader.style.setProperty('background-color', '#f1f3f5', 'important');
+            headerTitle.style.setProperty('color', '#212529', 'important');
+            searchIconSpan.style.setProperty('background-color', '#dee2e6', 'important');
+            statMenunggu.style.setProperty('color', '#212529', 'important');
+            statSelesai.style.setProperty('color', '#212529', 'important');
+            
+            targetNamaText.forEach(el => el.style.setProperty('color', '#212529', 'important'));
+        } else {
+            icon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+            text.textContent = 'Terang';
+            
+            // Kembalikan ke Mode Gelap (Dark)
+            tableHeader.style.setProperty('background-color', '#080808', 'important');
+            headerTitle.style.setProperty('color', '#ffffff', 'important');
+            searchIconSpan.style.setProperty('background-color', '#000000', 'important');
+            statMenunggu.style.setProperty('color', '#ffffff', 'important');
+            statSelesai.style.setProperty('color', '#ffffff', 'important');
+            
+            targetNamaText.forEach(el => el.style.setProperty('color', '#ffffff', 'important'));
+        }
+    }
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
